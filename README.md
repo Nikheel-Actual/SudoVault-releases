@@ -1,6 +1,46 @@
-# SudoVault
+<p align="center">
+  <img src="docs/images/logo.svg" alt="SudoVault" width="96" height="96">
+</p>
 
-Persona-based identity compartments on top of **Bitwarden** or a self-hosted **Vaultwarden**, for **Windows, Linux, Android and iOS**. Built with Kotlin Multiplatform + Compose Multiplatform. Free software under **GPL-3.0**. SudoVault is an independent project and is not affiliated with or endorsed by Bitwarden, Inc.
+<h1 align="center">SudoVault</h1>
+
+<p align="center">
+  Keep every part of your life in its own compartment.<br>
+  SudoVault organises your <b>Bitwarden</b> or self-hosted <b>Vaultwarden</b> vault into personas, gives every site its own email alias, and splits your accounts across three Bitwarden accounts by risk.
+</p>
+
+<p align="center">
+  <a href="https://nikheel-actual.github.io/SudoVault/">Website</a> ·
+  <a href="https://github.com/Nikheel-Actual/SudoVault-releases/releases/latest/download/SudoVault.msi">Download for Windows</a> ·
+  <a href="https://github.com/Nikheel-Actual/SudoVault-releases/releases">All releases</a> ·
+  <a href="https://github.com/Nikheel-Actual/SudoVault-releases/issues">Report an issue</a>
+</p>
+
+<p align="center">
+  <img src="docs/images/home.png" alt="SudoVault's Personas home: John Smith, Nova Reyes and Alex Hart, each with their own browser, email relay and vault folder." width="900">
+</p>
+
+Free software under **GPL-3.0**, built with Kotlin Multiplatform and Compose Multiplatform. SudoVault is an independent project and is not affiliated with or endorsed by Bitwarden, Inc. Screens show made-up example data.
+
+## Three Bitwarden accounts, sorted by risk
+
+Each risk profile is its own Bitwarden account, with its own email, master password and personas. If one is ever breached, the other two aren't touched.
+
+<img src="docs/images/risk-profiles.png" alt="The three risk profiles: Verified (banking, school, government), Verified Alias (gaming, shopping, subscriptions) and Pseudonym (forums, social media, communities)." width="100%">
+
+## Personas, all the way down
+
+Inside each risk profile, everything is organised by who you are on that site, so a link or a breach in one part stays inside it.
+
+<img src="docs/images/how-it-works.png" alt="Persona (e.g. John Smith), then Profile (Gaming, Social Media), then Account (Xbox Live, Instagram), then Items (Login, Recovery codes)." width="100%">
+
+## A closer look
+
+| Everything for a site, in one place | Same person, different alias |
+|---|---|
+| <img src="docs/images/gaming.png" alt="The Gaming profile with the Xbox Live login open: its own alias, password, two-step login and live 2FA code."> | <img src="docs/images/social.png" alt="The Social Media profile with the Instagram login open: a different alias from Xbox Live."> |
+| **See what links your lives together** | **Each profile unlocks on its own** |
+| <img src="docs/images/audit.png" alt="The Audit tab with findings for a shared password, a missing alias, a short password and an insecure site."> | <img src="docs/images/unlock.png" alt="The unlock screen for the Pseudonym profile, a separate Bitwarden account with its own master password."> |
 
 ## Install on Windows
 
@@ -13,6 +53,8 @@ That's all: no Java, Git or Rust needed. Updates: the app checks for new version
 **Build it yourself instead** (optional): install [Git for Windows](https://git-scm.com/download/win), [Java 17 or newer](https://adoptium.net) and [Rust](https://rustup.rs), download this code (**Code → Download ZIP** at the top of this page, or the **-source.zip** in each release), and double-click **`install.cmd`**. The first run takes about 10 minutes (it builds Bitwarden's SDK). Your copy keeps receiving the official updates, and your settings are kept.
 
 Signing in: if your Bitwarden account says the password is wrong but it works on the web, check the email is exactly the account's (e.g. `@proton.me` and `@protonmail.com` are different to Bitwarden), or use **Sign In with an API Key**.
+
+## Features
 
 - **Risk profiles: three Bitwarden accounts, so a breach of one doesn't reach the others.** *Verified* (accounts in your real name: banking, school, government), *Verified Alias* (alias emails, but your real payment or phone: gaming, shopping) and *Pseudonym* (nothing that leads back to you: forums, social media). Each has its own sign-in, master password, device id, network connection, website-icon server and personas, and only the profile on screen syncs, so Bitwarden can't link them through this device. Switch between them at the top of the window. Lock locks all of them; the audit flags any real info in the Pseudonym profile, and any relay account (same API token or catch-all domain) used by two profiles; SudoVault also refuses to add one. A vault from an older version becomes *Verified Alias*.
 - **Personas → Profiles → Accounts → Items.** A persona is who you present as: an alter ego (e.g. *John Doe*) or a whole area (e.g. *Gaming*). It holds profiles, the parts of that life (e.g. *Gaming*, *Financial*), so a breach or a link in one stays inside it. A profile holds accounts (e.g. *Xbox*, *Discord*), and an account holds **logins, cards, identities and notes**, each of which can carry **encrypted file attachments** (recovery codes, receipts, passport/booking PDFs, …). Personas and profiles share one creator card: built-in starting points, SudoVault's icons, an emoji or initials, a colour and master-password re-prompt. Drag to reorder any of them, and move a profile to another persona with its accounts and items.
