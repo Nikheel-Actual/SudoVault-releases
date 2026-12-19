@@ -1,0 +1,7 @@
+# Windows scripts need CRLF (cmd.exe misreads labels in LF-only files, e.g. from a ZIP download).
+*.cmd text eol=crlf
+*.bat text eol=crlf
+*.ps1 text eol=crlf
+# Shell scripts need LF.
+*.sh text eol=lf
+gradlew text eol=lf
